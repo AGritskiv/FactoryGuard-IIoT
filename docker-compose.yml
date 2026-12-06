@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: factoryguard_db
+    environment:
+      POSTGRES_DB: factoryguard
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  ai-service:
+    build:
+      context: ./FactoryGuard.AI
+    container_name: factoryguard_ai
+    env_file:
+      - ./FactoryGuard.AI/.env
+    ports:
+      - "8003:8003"
+
+  webapi:
+    build:
+      context: .
+      dockerfile: FactoryGuard.WebAPI/Dockerfile
+    container_name: factoryguard_api
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: "Host=postgres;Port=5432;Database=factoryguard;Username=admin;Password=${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}"
+      AiService__BaseUrl: http://ai-service:8003
+    ports:
+      - "5124:8080"
+    depends_on:
+      - postgres
+      - ai-service
+
+volumes:
+  postgres_data:

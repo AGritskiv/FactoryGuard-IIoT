@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FactoryGuard IIoT — Live Siemens PLC HMI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.7/signalr.min.js"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+    <header class="bg-slate-900 border-b border-slate-800 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 bg-amber-600 rounded-lg flex items-center justify-center font-bold text-slate-950">FG</div>
+            <h1 class="text-xl font-semibold">FactoryGuard <span class="text-amber-400">IIoT HMI</span></h1>
+        </div>
+        <div class="flex items-center space-x-3 text-xs">
+            <span id="plcStatusBadge" class="px-3 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700 font-semibold">PLC-S7-1500: ONLINE</span>
+            <button onclick="toggleSimulator()" id="simBtn" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 rounded-lg font-medium">Start Auto-PLC Stream</button>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto p-6 space-y-6">
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4"><div class="text-xs text-slate-400 uppercase">Motor Temp</div><div id="valTemp" class="text-2xl font-bold mt-1 text-emerald-400">62.0 &deg;C</div></div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4"><div class="text-xs text-slate-400 uppercase">Vibration</div><div id="valVib" class="text-2xl font-bold mt-1 text-cyan-400">2.40 mm/s</div></div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4"><div class="text-xs text-slate-400 uppercase">Spindle RPM</div><div id="valRpm" class="text-2xl font-bold mt-1 text-indigo-400">1480 RPM</div></div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4"><div class="text-xs text-slate-400 uppercase">Line Pressure</div><div id="valPress" class="text-2xl font-bold mt-1 text-sky-400">6.20 bar</div></div>
+            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 col-span-2 md:col-span-1"><div class="text-xs text-slate-400 uppercase">ML Health Score</div><div id="valHealth" class="text-2xl font-bold mt-1 text-emerald-400">98.5%</div></div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-wrap gap-3 items-center justify-between">
+            <span class="text-sm font-semibold text-slate-300">Siemens S7-1500 Human-Machine Interface Controls</span>
+            <div class="flex flex-wrap gap-3">
+                <button onclick="sendPlcPulse(false)" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold px-4 py-2 rounded-lg">Send Nominal Pulse</button>
+                <button onclick="sendPlcPulse(true)" class="bg-red-600 hover:bg-red-500 text-white text-xs font-semibold px-4 py-2 rounded-lg">Inject Bearing Fault (ML Alert)</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <section class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+                <h2 class="text-sm font-semibold uppercase text-amber-400 mb-3">Predictive Maintenance Alarms &amp; AI Copilot</h2>
+                <div id="incidentsList" class="space-y-3 max-h-[50vh] overflow-y-auto"></div>
+            </section>
+
+            <section class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+                <h2 class="text-sm font-semibold uppercase text-cyan-400 mb-3">Live PLC_S7_1500 Telemetry Stream</h2>
+                <div id="telemetryLog" class="space-y-2 max-h-[50vh] overflow-y-auto font-mono text-xs"></div>
+            </section>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

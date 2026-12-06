@@ -1,0 +1,6 @@
+@FactoryGuard.WebAPI_HostAddress = http://localhost:5226
+
+GET {{FactoryGuard.WebAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

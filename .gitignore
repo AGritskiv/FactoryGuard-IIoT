@@ -1,0 +1,8 @@
+﻿bin/
+obj/
+Logs/
+.venv/
+__pycache__/
+.env
+.vs/
+*.user
